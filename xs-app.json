@@ -6,7 +6,7 @@
       "source": "^/odata/(.*)$",
       "target": "/odata/$1",
       "authenticationType": "xsuaa",
-      "destination": "simplecap-approuter",
+      "destination": "simplecap-srv",
       "csrfProtection": false
     },
     {
