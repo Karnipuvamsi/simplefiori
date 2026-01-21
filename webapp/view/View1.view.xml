@@ -1,46 +1,30 @@
 <mvc:View
     controllerName="dummyfiori.controller.View1"
+    height="100%"
+    displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-
-    <Page id="page" title="Books">
-        <content>
-            <Table
-                id="booksTable"
-                inset="false"
-                headerText="Books"
-                items="{
-                    path: '/Books'
-                }">
-
-                <!-- Columns -->
-                <columns>
-                    <Column>
-                        <Text text="Title"/>
-                    </Column>
-                    <Column>
-                        <Text text="Stock"/>
-                    </Column>
-                    <Column>
-                        <Text text="Price"/>
-                    </Column>
-                    <Column>
-                        <Text text="Genre"/>
-                    </Column>
-                </columns>
-
-                <!-- Row template -->
-                <items>
-                    <ColumnListItem>
-                        <cells>
-                            <Text text="{title}"/>
-                            <Text text="{stock}"/>
-                            <Text text="{price}"/>
-                            <Text text="{genre}"/>
-                        </cells>
-                    </ColumnListItem>
-                </items>
-            </Table>
-        </content>
-    </Page>
+	xmlns:l="sap.ui.layout"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:core="sap.ui.core"
+	xmlns:u="sap.ui.unified"
+	xmlns:mdcvh="sap.ui.mdc.valuehelp"
+	xmlns:mdcvc="sap.ui.mdc.valuehelp.content"
+	xmlns:mdc="sap.ui.mdc"
+	xmlns:table="sap.ui.mdc.table"
+	xmlns:vm="sap.ui.fl.variants"
+>
+    <f:DynamicPage id="page">
+        <f:content>
+            <mdc:Table
+               id="idMdcTableUsers" autoBindOnInit="true" width="100%" p13nMode="Sort,Column" selectionMode="SingleMaster" delegate="{name: 'sap/btp/ui5lib/delegates/DynamicTableDelegate', payload: {collectionPath:'Authors'}}" threshold="50" filter="fbSelectBuildingDialog" enableAutoColumnWidth="true"
+            >
+            <table:Column
+					propertyKey="name"
+					header="name">
+                    <Text text="{name}"/>
+            </table:Column>
+            </mdc:Table>
+        </f:content>
+    </f:DynamicPage>
 </mvc:View>

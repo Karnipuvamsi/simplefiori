@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="dummyfiori.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page" title="Books">
+        <content>
+            <Table
+                id="booksTable"
+                inset="false"
+                headerText="Books"
+                items="{
+                    path: '/Books'
+                }">
+
+                <!-- Columns -->
+                <columns>
+                    <Column>
+                        <Text text="Title"/>
+                    </Column>
+                    <Column>
+                        <Text text="Stock"/>
+                    </Column>
+                    <Column>
+                        <Text text="Price"/>
+                    </Column>
+                    <Column>
+                        <Text text="Genre"/>
+                    </Column>
+                </columns>
+
+                <!-- Row template -->
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{title}"/>
+                            <Text text="{stock}"/>
+                            <Text text="{price}"/>
+                            <Text text="{genre}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

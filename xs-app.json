@@ -3,10 +3,10 @@
   "authenticationMethod": "route",
   "routes": [
     {
-      "source": "^/odata/(.*)$",
-      "target": "/odata/$1",
+      "source": "^/fin/(.*)$",
+      "target": "/fin/$1",
+      "destination": "btpshesh-approuter",
       "authenticationType": "xsuaa",
-      "destination": "simplecap-srv",
       "csrfProtection": false
     },
     {

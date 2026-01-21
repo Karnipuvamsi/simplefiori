@@ -6,7 +6,7 @@ modules:
 - name: dummyfiori-destination-content
   type: com.sap.application.content
   requires:
-  - name: simplecap-destination
+  - name: csc_destination-service
     parameters:
       content-target: true
   - name: dummyfiori-repo-host
@@ -58,10 +58,10 @@ modules:
     - npm run build:cf
     supported-platforms: []
 resources:
-- name: simplecap-destination
+- name: csc_destination-service
   type: org.cloudfoundry.existing-service
   parameters:
-    service-name: simplecap-destination
+    service-name: csc_destination-service
 - name: dummyfiori-uaa
   type: org.cloudfoundry.managed-service
   parameters:

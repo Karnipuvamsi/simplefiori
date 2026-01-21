@@ -22,6 +22,11 @@
         data-sap-ui-async="true"
         data-sap-ui-frame-options="trusted"
     ></script>
+     <script>
+        let parts = window.location.pathname.split('/');
+        let destinationGuid = (parts.length > 2) ?  parts[1].split(".")[0] + "." : "";
+        sap.ui.loader.config({paths:{"sap/btp/ui5lib": `/${destinationGuid}cscui5lib.sapbtpui5lib`}});
+    </script>
 </head>
 <body class="sapUiBody sapUiSizeCompact" id="content">
     <div

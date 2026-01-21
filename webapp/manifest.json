@@ -4,6 +4,7 @@
     "id": "dummyfiori",
     "type": "application",
     "i18n": "i18n/i18n.properties",
+
     "applicationVersion": {
       "version": "0.0.1"
     },
@@ -15,16 +16,17 @@
       "version": "1.20.0",
       "toolsId": "26d5dae6-4769-4580-9581-219a0101bddd"
     },
+    
     "dataSources": {
       "mainService": {
-        "uri": "/odata/v4/catalog/",
+        "uri": "/fin/api/odata/v4/app/ur/",
         "type": "OData",
         "settings": {
-          "annotations": [],
           "odataVersion": "4.0"
         }
       }
     }
+
   },
   "sap.ui": {
     "technology": "UI5",
@@ -43,30 +45,38 @@
     }
   },
   "sap.ui5": {
-    "flexEnabled": true,
+    "flexEnabled": false,
     "dependencies": {
       "minUI5Version": "1.143.2",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.btp.ui5lib":{}
       }
     },
     "contentDensities": {
       "compact": true,
       "cozy": true
     },
-    "models": {
-      "i18n": {
-        "type": "sap.ui.model.resource.ResourceModel",
-        "settings": {
-          "bundleName": "dummyfiori.i18n.i18n"
-        }
-      },
-      "": {
-                "dataSource": "mainService",
-                "preload": true
-            }
+    
+"models": {
+    "i18n": {
+      "type": "sap.ui.model.resource.ResourceModel",
+      "settings": {
+        "bundleName": "dummyfiori.i18n.i18n"
+      }
     },
+    "": {
+      "dataSource": "mainService",
+      "settings": {
+        "synchronizationMode": "None",
+        "operationMode": "Server",
+        "autoExpandSelect": true
+      },
+      "type": "sap.ui.model.odata.v4.ODataModel",
+      "preload": true
+    }
+  },
     "resources": {
       "css": [
         {
